@@ -4,7 +4,7 @@
   "description": "AI-powered Meeting Intelligence Service - Hintro Backend Assignment",
   "main": "dist/server.js",
   "scripts": {
-    "dev": "tsx watch src/server.ts",
+    "dev": "tsx watch --env-file=.env src/server.ts",
     "build": "tsc",
     "start": "node dist/server.js",
     "prisma:generate": "prisma generate",

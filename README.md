@@ -109,6 +109,7 @@ JWT_SECRET="super-secret-key"
 JWT_EXPIRES_IN="24h"
 GEMINI_API_KEY="your-gemini-key"
 FRONTEND_URL="http://localhost:3000"
+PORT="10000"
 ```
 
 Create a `.env.local` file in the `/frontend` directory:
