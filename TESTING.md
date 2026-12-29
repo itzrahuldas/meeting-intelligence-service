@@ -105,16 +105,17 @@ All tests are **unit tests** that test individual functions in isolation. Depend
 tests/
 ├── setup.ts                    # Global test bootstrap
 └── unit/
-    ├── response.test.ts        # Response utility tests (9 cases)
-    ├── errors.test.ts          # Custom error class tests (12 cases)
-    ├── validation.test.ts      # Zod schema validation tests (18 cases)
-    ├── auth.test.ts            # Auth service tests (9 cases)
-    ├── meetings.test.ts        # Meeting service tests (10 cases)
-    ├── actionItems.test.ts     # Action items service tests (12 cases)
-    └── ai.test.ts              # AI analysis service tests (7 cases)
+    ├── response.test.ts        # Response utility tests (8 cases)
+    ├── errors.test.ts          # Custom error class tests (13 cases)
+    ├── validation.test.ts      # Zod schema validation tests (26 cases)
+    ├── auth.test.ts            # Auth service tests (7 cases)
+    ├── meetings.test.ts        # Meeting service tests (9 cases)
+    ├── actionItems.test.ts     # Action items service tests (11 cases)
+    ├── ai.test.ts              # AI analysis service tests (6 cases)
+    └── analyzeFailure.test.ts  # Failed AI call returns 502, saves nothing (2 cases)
 ```
 
-**Total: 77+ test cases across 7 test files**
+**Total: 82 test cases across 8 test files** (from `npm test`)
 
 ---
 
@@ -231,6 +232,13 @@ tests/
 | 5 | AI service failure | Error propagated |
 | 6 | Empty transcript | Minimal analysis returned |
 | 7 | Action item citations validated | Citations reference real content |
+
+### 8. Failed AI call (`analyzeFailure.test.ts`)
+
+| # | Scenario | Expected |
+|---|----------|----------|
+| 1 | Provider responds with an error | 502 `AI_UNAVAILABLE`, nothing saved |
+| 2 | Provider cannot be reached | 502 `AI_UNAVAILABLE`, nothing saved |
 
 ---
 

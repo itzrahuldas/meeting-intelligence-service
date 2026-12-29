@@ -333,31 +333,13 @@ export async function analyzeTranscript(
       throw error;
     }
 
-    logger.warn('AI API call failed. Falling back to mock AI data so the assignment can still be demonstrated.', { error: error instanceof Error ? error.message : 'Unknown error' });
-    
-    // Graceful fallback to allow the application to function without a working API key
-    const mockAnalysis: AnalysisResult = {
-      summary: [{
-        text: 'The team discussed the meeting topics and agreed on the next steps for the project.',
-        citations: transcript.length > 0 ? [{ timestamp: transcript[0].timestamp, speaker: transcript[0].speaker, text: transcript[0].text }] : []
-      }],
-      actionItems: [{
-        task: 'Review the project deliverables and finalize the timeline',
-        assignee: transcript.length > 1 ? transcript[1].speaker : (transcript.length > 0 ? transcript[0].speaker : 'Unassigned'),
-        dueDate: new Date(Date.now() + 86400000).toISOString(), // Tomorrow
-        citations: transcript.length > 1 ? [{ timestamp: transcript[1].timestamp, speaker: transcript[1].speaker, text: transcript[1].text }] : []
-      }],
-      decisions: [{
-        text: 'Proceed with the current implementation strategy as discussed.',
-        citations: []
-      }],
-      followUps: [{
-        text: 'Schedule a sync next week to review progress.',
-        citations: []
-      }]
-    };
-
-    // We still run it through the post-validator so the citations match the actual transcript exactly!
-    return postValidateAnalysis(mockAnalysis, transcript);
+    logger.error('AI API call failed', {
+      error: error instanceof Error ? error.message : 'Unknown error',
+    });
+    throw new AppError(
+      502,
+      'AI_UNAVAILABLE',
+      'The AI service is unavailable, so nothing was analysed or saved. Please try again later.',
+    );
   }
 }
